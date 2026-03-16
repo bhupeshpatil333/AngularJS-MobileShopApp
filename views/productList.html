@@ -1,0 +1,58 @@
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h2 class="fw-bold mb-0">Discover Premium Phones</h2>
+        <p class="text-muted-dark mb-0">The best technology, right in your pocket.</p>
+    </div>
+    <div class="col-md-6 mt-3 mt-md-0">
+        <div class="input-group">
+            <span class="input-group-text bg-white border-end-0">
+                <i class="bi bi-search text-muted"></i>
+            </span>
+            <input type="text" class="form-control border-start-0 ps-0" placeholder="Search by name or brand..." ng-model="searchQuery">
+        </div>
+    </div>
+</div>
+
+<div class="text-center py-5" ng-if="loading">
+    <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+<div class="alert alert-danger" ng-if="error">
+    {{ error }}
+</div>
+
+<div class="row g-4" ng-if="!loading && !error">
+    <!-- Filtered by searchQuery -->
+    <div class="col-md-6 col-lg-4" ng-repeat="product in products | filter:searchQuery">
+        <div class="card product-card">
+            <img ng-src="{{ product.image }}" class="card-img-top p-4" alt="{{ product.name }}">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <span class="badge bg-secondary mb-2">{{ product.brand }}</span>
+                        <h5 class="card-title fw-bold mb-1">{{ product.name }}</h5>
+                    </div>
+                    <span class="product-price">{{ product.price | currency:"₹":0 }}</span>
+                </div>
+                <p class="card-text text-muted-dark flex-grow-1 small line-clamp-2">
+                    {{ product.description }}
+                </p>
+                <div class="d-flex gap-2 mt-3">
+                    <a href="#!/product/{{ product.id }}" class="btn btn-outline-primary flex-grow-1">Details</a>
+                    <button ng-click="addToCart(product)" class="btn btn-primary flex-grow-1">
+                        <i class="bi bi-cart-plus"></i> Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="col-12 text-center py-5" ng-if="(products | filter:searchQuery).length === 0">
+        <i class="bi bi-emoji-frown display-4 text-muted mb-3 d-block"></i>
+        <h4>No products found</h4>
+        <p class="text-muted-dark">Try adjusting your search query.</p>
+    </div>
+</div>

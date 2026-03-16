@@ -1,0 +1,72 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold">Your Shopping Cart</h2>
+    </div>
+</div>
+
+<div class="row" ng-if="cartItems.length > 0">
+    <!-- Cart Items Area -->
+    <div class="col-lg-8">
+        <div class="cart-item-row d-flex flex-column flex-sm-row gap-3 fade-in" ng-repeat="item in cartItems">
+            <img ng-src="{{ item.product.image }}" class="cart-img bg-light p-2 rounded" alt="{{ item.product.name }}">
+            
+            <div class="flex-grow-1">
+                <h5 class="fw-bold mb-1">{{ item.product.name }}</h5>
+                <p class="text-muted small mb-0">{{ item.product.brand }}</p>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 bg-light rounded p-1">
+                    <button class="btn btn-light qty-btn border" ng-click="decreaseQty(item)">-</button>
+                    <span class="fw-bold px-2">{{ item.quantity }}</span>
+                    <button class="btn btn-light qty-btn border" ng-click="increaseQty(item)">+</button>
+                </div>
+                
+                <div class="text-end" style="min-width: 80px;">
+                    <span class="fw-bold">{{ item.product.price * item.quantity | currency:"₹":0 }}</span>
+                </div>
+                
+                <button class="btn btn-outline-danger btn-sm" ng-click="removeItem(item.product.id)" title="Remove item">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Order Summary Area -->
+    <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="order-summary">
+            <h4 class="fw-bold border-bottom pb-3 mb-3">Order Summary</h4>
+            
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted-dark">Subtotal</span>
+                <span>{{ getTotalPrice() | currency:"₹":0 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span class="text-muted-dark">Shipping</span>
+                <span class="text-success">Free</span>
+            </div>
+            
+            <div class="d-flex justify-content-between border-top pt-3 mb-4">
+                <span class="fw-bold fs-5">Total</span>
+                <span class="fw-bold fs-5 text-primary">{{ getTotalPrice() | currency:"₹":0 }}</span>
+            </div>
+            
+            <button class="btn btn-success w-100 btn-lg mb-3" ng-click="checkout()">
+                Proceed to Checkout
+            </button>
+            
+            <button class="btn btn-outline-secondary w-100" ng-click="continueShopping()">
+                Continue Shopping
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Empty Cart State -->
+<div class="text-center py-5" ng-if="cartItems.length === 0">
+    <i class="bi bi-cart-x display-1 text-muted mb-4 d-block"></i>
+    <h3 class="fw-bold">Your cart is feeling lonely</h3>
+    <p class="text-muted-dark mb-4">Discover our premium range of mobile phones to fill it up.</p>
+    <button class="btn btn-primary" ng-click="continueShopping()">Explore Products</button>
+</div>

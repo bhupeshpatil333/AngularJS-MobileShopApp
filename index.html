@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="mobileShopApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Mobile Shop</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css?v=2">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top glass-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#!/">
+                <i class="bi bi-phone"></i> MobileShop.
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#!/">Products</a>
+                    </li>
+                    <li class="nav-item" ng-controller="NavbarController as nav">
+                        <a class="nav-link cart-link" href="#!/cart" ng-if="nav.isAuthenticated()">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span class="badge rounded-pill bg-primary cart-badge" ng-show="nav.cartCount > 0">
+                                {{ nav.cartCount }}
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 d-flex align-items-center" ng-controller="NavbarController as nav">
+                        <a class="btn btn-outline-light btn-sm" href="#!/login" ng-if="!nav.isAuthenticated()">
+                            Log In
+                        </a>
+                        <button class="btn btn-outline-danger btn-sm" ng-click="nav.logout()" ng-if="nav.isAuthenticated()">
+                            <i class="bi bi-box-arrow-right"></i> Log Out
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container my-5 fade-in">
+        <!-- AngularJS View Injection -->
+        <div ng-view></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Premium Mobile Shop. Built with AngularJS.</p>
+        </div>
+    </footer>
+
+    <!-- AngularJS 1.x -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="app.js?v=2"></script>
+    <script src="js/services/productService.js?v=2"></script>
+    <script src="js/services/cartService.js?v=2"></script>
+    <script src="js/services/authService.js?v=2"></script>
+    <script src="js/controllers/productController.js?v=2"></script>
+    <script src="js/controllers/productDetailController.js?v=2"></script>
+    <script src="js/controllers/cartController.js?v=2"></script>
+    <script src="js/controllers/loginController.js?v=2"></script>
+
+</body>
+</html>
